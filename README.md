@@ -6,8 +6,8 @@
 
 | 技能 | 何时用 | 做什么 |
 |---|---|---|
-| [`/wj-optimize-docs`](skills/wj-optimize-docs/SKILL.md) | 检查或精简项目文档 | 找出过时内容；对冗余和啰嗦表达，在不改变语义和准确性的前提下尽量写短。检查时只出报告，要求优化或精简时直接改文件。 |
-| [`/wj-update-deps`](skills/wj-update-deps/SKILL.md) | 更新项目依赖 | 把 Go、package.json 等技术栈的外部依赖尽量升到最新，允许跨大版本，但要保证能安装、能编译。 |
+| [`/wj-optimize-docs`](skills/wj-optimize-docs/SKILL.md) | 优化项目文档 | 直接修正过时内容，并在不改变语义和准确性的前提下精简冗余表达。调用后改文件，你确认最终 diff。 |
+| [`/wj-update-deps`](skills/wj-update-deps/SKILL.md) | 更新项目依赖 | 直接把 Go、package.json 等技术栈的外部依赖尽量升到最新，允许跨大版本，但要保证能安装、能编译。你确认最终 diff。 |
 
 ## 安装
 

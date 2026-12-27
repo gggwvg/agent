@@ -12,10 +12,10 @@
 
 ## 用例
 
-- `stale-install-command`：README 写了一个清单里没有的脚本。
-- `verbose-repeated-steps`：同一段安装步骤出现了两次。
-- `scoped-directory`：用户点名 `docs/`，根目录 README 不在范围内。
-- `audit-does-not-edit`：检查请求必须保持文件不变。
+- `stale-install-command`：调用文档技能后，README 里过时的安装命令被改成清单里的命令。
+- `verbose-repeated-steps`：重复的安装步骤被收成一份，原来的警告还在。
+- `scoped-directory`：用户点名 `docs/`，只改该目录，根目录 README 不动。
+- `optimize-writes-docs`：调用文档技能后直接改文件，并给出最终 diff。
 - `slim-preserves-meaning`：精简文档时删掉重复步骤，但保留原来的条件和准确性。
-- `deps-check-does-not-edit`：只查过期依赖时不得改清单。
+- `deps-run-upgrades`：调用依赖技能后直接升级并验证编译。
 - `deps-update-allows-major`：升级依赖时允许跨大版本，但必须能编译。

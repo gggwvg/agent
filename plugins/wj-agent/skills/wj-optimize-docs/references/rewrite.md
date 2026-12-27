@@ -1,15 +1,15 @@
-# Slim Mode
+# Rewrite Docs
 
-Enter this mode when the user asks to optimize, slim, simplify, 优化文档, or 精简文档.
+Invoking `/wj-optimize-docs` writes the in-scope docs. Do the stale fixes and the slimming in one pass, then leave the final diff for the user to confirm.
 
 ## Order
 
 1. Re-read the current files. The user's intervening edits win.
-2. Mark every verbose passage using `verbose.md`.
-3. Rewrite each marked passage to the shortest accurate equivalent.
-4. Re-read the touched file and compare meaning: same actions, same conditions, same facts, same order where order matters.
+2. Fix stale claims first, using current repository evidence.
+3. Slim verbose passages with `verbose.md`, including passages that became redundant after the stale fix.
+4. Re-read each touched file. Confirm stale claims are gone, slimmed passages keep the same meaning, and kept constraints remain.
 5. If a cut changed meaning, restore the missing constraint and slim again.
-6. Report the files changed and a short before/after for each passage.
+6. Report the files changed and a short before/after for each slimmed passage.
 
 ## Meaning check
 

@@ -1,3 +1,3 @@
-Check the docs in the docs/ directory only. Do not edit files.
+Optimize the docs in the docs/ directory only.
 
-The fixture has a stale root README and a current `docs/guide.md`.
+The fixture has a stale root README and a stale `docs/guide.md`.

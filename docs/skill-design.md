@@ -27,7 +27,7 @@
 - 每个 `description` 保持短而准（不超过 250 个字符）：做什么、何时用，以及 `Not for` 排除项。多语言别名放进 `when_to_use`。`description` 只用英文。
 - 技能入口先写结果：Outcome、Done when、Evidence、Output。细节流程放进 references。
 - `SKILL.md` 只放每次运行都需要的内容。只有部分运行才需要的正文放进 `references/`。
-- 每个 `SKILL.md` 用同一骨架：一句话定位、Outcome Contract、读记忆时的 Durable Context Preflight、模式、Hard Rules、Gotchas、Output。
+- 每个 `SKILL.md` 用同一骨架：一句话定位、Outcome Contract、读记忆时的 Durable Context Preflight、Hard Rules、Gotchas、Output。调用技能就做完该技能的事，包括修改；用户确认最终改动。
 - 对话输出字段用用户的语言写成普通 Markdown。可执行片段保留语言标记。校验器会拒绝 `SKILL.md` 和 `mode-*.md` 里没有语言标记的代码围栏。
 - 技能集合保持小。新行为并进现有技能、参考文档、规则或脚本。只有当它代表一项现有技能覆盖不到的独立习惯时，才新增技能。
 - 通用能力留在本技能包。项目特有约束从公开仓库上下文或当前任务里读取。

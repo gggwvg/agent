@@ -12,7 +12,7 @@ Match the user's intent to the right skill, read the matching section below, and
 <!-- routing-table:start -->
 | Skill | Intent |
 |---|---|
-| wj-optimize-docs | Doc audit, stale documentation, slim redundant wording, check a docs directory or named files |
+| wj-optimize-docs | Update stale documentation and slim redundant wording in a project, directory, or named files |
 | wj-update-deps | Upgrade project dependencies to latest compatible versions, including majors, across Go, Node, and other stacks |
 <!-- routing-table:end -->
 

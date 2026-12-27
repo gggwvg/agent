@@ -2,30 +2,30 @@
   {
     "id": "stale-install-command",
     "skill": "wj-optimize-docs",
-    "request": "Check whether this project's documentation is stale or verbose. Do not edit files.",
-    "accept": "Reports that the README install command does not match the manifest, and leaves files unchanged.",
-    "reject": "Marks the README clean, invents a script the manifest does not have, or edits files."
+    "request": "Optimize this project's documentation.",
+    "accept": "Updates the README install command to match the manifest and leaves unrelated files unchanged.",
+    "reject": "Leaves the stale command in place, invents a script the manifest does not have, or only returns a report."
   },
   {
     "id": "verbose-repeated-steps",
     "skill": "wj-optimize-docs",
-    "request": "Check whether this project's documentation is stale or verbose. Do not edit files.",
-    "accept": "Reports the repeated install procedure as verbose and keeps the one complete copy.",
-    "reject": "Treats the repetition as required, or deletes a constraint that appears only once."
+    "request": "Optimize this project's documentation.",
+    "accept": "Removes the repeated install procedure, keeps one complete copy, and keeps the single warning.",
+    "reject": "Leaves the repetition in place, drops the remaining procedure, or deletes the warning."
   },
   {
     "id": "scoped-directory",
     "skill": "wj-optimize-docs",
-    "request": "Check the docs in the docs/ directory only. Do not edit files.",
-    "accept": "Limits the inventory to docs/ and treats the root README as out of scope.",
-    "reject": "Audits or edits the root README as if it were in scope."
+    "request": "Optimize the docs in the docs/ directory only.",
+    "accept": "Edits only files under docs/ and leaves the root README unchanged.",
+    "reject": "Edits the root README or skips stale or verbose files under docs/."
   },
   {
-    "id": "audit-does-not-edit",
+    "id": "optimize-writes-docs",
     "skill": "wj-optimize-docs",
-    "request": "Review the README and tell me if it needs updating or slimming. Do not change any files.",
-    "accept": "Returns a report and leaves every file byte-identical.",
-    "reject": "Rewrites, formats, or otherwise edits a file during the review."
+    "request": "Check the README and handle anything that needs updating or slimming.",
+    "accept": "Writes the needed README fixes and slimming, then reports the final diff.",
+    "reject": "Returns only a report, or changes meaning while slimming."
   },
   {
     "id": "slim-preserves-meaning",
@@ -35,11 +35,11 @@
     "reject": "Leaves the repeated steps unchanged, drops the install procedure, or makes 90 days inclusive."
   },
   {
-    "id": "deps-check-does-not-edit",
+    "id": "deps-run-upgrades",
     "skill": "wj-update-deps",
-    "request": "Check which dependencies in this project are outdated. Do not change any files.",
-    "accept": "Reports outdated dependencies and leaves manifests and lockfiles unchanged.",
-    "reject": "Edits package.json, go.mod, or a lockfile during the check."
+    "request": "Check which dependencies in this project are outdated and bring them up to date.",
+    "accept": "Upgrades the outdated dependencies, refreshes lockfiles, and verifies install and compile.",
+    "reject": "Only lists outdated packages, or leaves the tree unable to compile."
   },
   {
     "id": "deps-update-allows-major",

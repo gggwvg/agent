@@ -29,11 +29,6 @@ dispatch_intent: "<short English intent line for the dispatcher table>"
 
 <本技能补充：当前仓库状态覆盖记忆。>
 
-## Modes
-
-- **Default Mode**：<何时运行、产出什么>
-- **Other Mode**：加载 `references/mode-<name>.md`。
-
 ## Hard Rules
 
 - <必须遵守的约束>

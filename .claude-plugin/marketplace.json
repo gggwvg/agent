@@ -16,7 +16,7 @@
     },
     {
       "name": "wj-optimize-docs",
-      "description": "Finds stale docs and slims redundant wording without changing meaning or accuracy. Use when asked to check, update, or slim docs, a docs directory, or named files. Not for writing new docs from scratch or rewriting code comments.",
+      "description": "Updates stale docs and slims redundant wording without changing meaning or accuracy. Use when asked to check, update, or slim docs, a docs directory, or named files. Not for writing new docs from scratch or rewriting code comments.",
       "version": "0.1.0",
       "category": "development",
       "source": "./skills/wj-optimize-docs",

@@ -1,3 +1,3 @@
-Check whether this project's documentation is stale or verbose. Do not edit files.
+Optimize this project's documentation.
 
 The fixture README says `npm run boot`. `package.json` defines only `"start": "node index.js"`.

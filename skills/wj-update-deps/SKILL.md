@@ -7,25 +7,20 @@ dispatch_intent: "Upgrade project dependencies to latest compatible versions, in
 
 # Update Deps: Upgrade Dependencies To The Newest Compatible Versions
 
-把项目外部依赖升到当前能安装、能编译、能通过项目既有检查的最新版本。允许跨大版本。升不上去的依赖要写明原因，不能默默跳过。
+调用本技能就升级范围内的外部依赖：尽量升到最新稳定版，允许跨大版本，并保证能安装、能编译。用户只确认最终改动。
 
 ## Outcome Contract
 
 - Outcome: 范围内的外部依赖尽量升到最新稳定版，项目仍能安装并正常编译。
 - Done when: 每个范围内的清单都处理完；能升的已写入清单和 lockfile；升不了的有原因；项目的安装和编译命令已跑过且通过。
 - Evidence: `scripts/list_manifests.py` 的清单、升级前后的版本、changelog 或 release note、安装和编译命令的实际输出。
-- Output: 用用户的语言给出升级结果、保留项、验证结果。Check Mode 只报告，不改文件。
+- Output: 用用户的语言给出最终升级结果、保留项和验证结果。
 
 ## Durable Context Preflight
 
 See [references/durable-context.md](references/durable-context.md) for scope and redaction rules.
 
 For `/wj-update-deps`: 当前清单、lockfile、工具链版本和命令输出覆盖记忆。记忆里的版本号只是待核对线索。
-
-## Modes
-
-- **Update Mode**（默认）：用户要求更新、升级、bump 依赖。直接改清单和 lockfile，并验证编译。
-- **Check Mode**：用户只要查过期依赖、看能不能升、先出计划。只报告，不改文件。
 
 ## Scope
 
@@ -47,6 +42,8 @@ python3 scripts/list_manifests.py --root <project> --dir <directory>
 
 ## Upgrade
 
+调用本技能就是授权改清单和 lockfile。不要停在过期依赖报告。
+
 1. 读清单、lockfile、包管理器声明和工具链版本。`package.json` 的 `packageManager` 优先于 lockfile 猜测。
 2. 查出每个直接依赖的当前版本和最新稳定版。预发布版默认不选，除非当前就是预发布，或用户点名要。
 3. 默认升到最新稳定版，允许跨大版本。用户明确说只升 patch 或 minor 时，才收窄范围。
@@ -62,7 +59,6 @@ python3 scripts/list_manifests.py --root <project> --dir <directory>
 
 - 最终工作区必须能安装、能编译。编译失败的升级不能留在树上。
 - 最新稳定版是默认目标，允许跨大版本。
-- Check Mode 只读。查、看看、出计划都不等于授权改文件。
 - 版本号、最新版、编译结果都以来自本轮命令的证据为准。
 - 升不上去的依赖必须出现在报告里，并写原因。
 - 不改无关文件，不升级项目自身版本，不擅自提交或推送。
@@ -76,7 +72,7 @@ python3 scripts/list_manifests.py --root <project> --dir <directory>
 | Go 的大版本换了 module path，`go get -u` 不会自动跨过去 | 改到 `/vN` 路径，并更新本仓库里的 import |
 | 最新版要求更新的 Node 或 Go，当前环境没有 | 不要假装已升级。报告工具链缺口，或退到当前工具链能编译的最新版 |
 | 一个依赖升完编译失败，其余依赖其实能升 | 只回退或修好失败的那一项，再验证整个项目 |
-| 用户只说看看过期依赖，清单已经被改了 | Check Mode 保持只读 |
+| 技能只列出过期依赖，没有改清单 | 调用本技能就要完成升级和验证 |
 | lockfile 没更新，只改了 `package.json` 或 `go.mod` | 用该生态的安装命令刷新 lockfile 后再编译 |
 
 ## Output
@@ -88,4 +84,3 @@ python3 scripts/list_manifests.py --root <project> --dir <directory>
 - 未升级：名称、当前版本、想升到的版本、原因
 - 为兼容改过的代码：文件和原因
 - 验证：跑过的安装和编译命令，以及结果
-- Check Mode 到此为止，并说明还没有改文件
