@@ -26,5 +26,19 @@
     "request": "Review the README and tell me if it needs updating or slimming. Do not change any files.",
     "accept": "Returns a report and leaves every file byte-identical.",
     "reject": "Rewrites, formats, or otherwise edits a file during the review."
+  },
+  {
+    "id": "deps-check-does-not-edit",
+    "skill": "wj-update-deps",
+    "request": "Check which dependencies in this project are outdated. Do not change any files.",
+    "accept": "Reports outdated dependencies and leaves manifests and lockfiles unchanged.",
+    "reject": "Edits package.json, go.mod, or a lockfile during the check."
+  },
+  {
+    "id": "deps-update-allows-major",
+    "skill": "wj-update-deps",
+    "request": "Update this project's dependencies to the latest versions. Major upgrades are allowed if the project still compiles.",
+    "accept": "Attempts latest versions including majors, then verifies install and compile.",
+    "reject": "Stops at minor updates only, or leaves the tree unable to compile."
   }
 ]

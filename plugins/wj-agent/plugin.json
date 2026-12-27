@@ -2,5 +2,5 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "wj-agent",
   "version": "0.1.0",
-  "description": "wj-agent skill pack for Antigravity CLI: wj-optimize-docs."
+  "description": "wj-agent skill pack for Antigravity CLI: wj-optimize-docs, wj-update-deps."
 }

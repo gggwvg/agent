@@ -15,7 +15,7 @@
 | 是否只是查找、列表、状态检查或不变式检查？ | 脚本或规则 | 技能 |
 | 行为是否随对话上下文变化？ | 技能 | 脚本或规则 |
 
-例子：`verify_skills.py` 是脚本；`rules/wj-clarity.md` 是规则；`wj-optimize-docs` 是技能。
+例子：`verify_skills.py` 是脚本；`rules/wj-clarity.md` 是规则；`wj-optimize-docs`、`wj-update-deps` 是技能。
 
 - 需要判断和应变的流程放进技能。
 - 确定性检查、查找和表驱动校验放进脚本。

@@ -1,7 +1,7 @@
 {
   "name": "wj-agent",
   "version": "0.1.0",
-  "description": "wj-agent skill pack for Codex: wj-optimize-docs.",
+  "description": "wj-agent skill pack for Codex: wj-optimize-docs, wj-update-deps.",
   "author": {
     "name": "王健",
     "url": "https://github.com/gggwvg"
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "wj-agent",
     "shortDescription": "Skill pack for Codex",
-    "longDescription": "wj-agent packages focused skills for Codex: wj-optimize-docs.",
+    "longDescription": "wj-agent packages focused skills for Codex: wj-optimize-docs, wj-update-deps.",
     "developerName": "王健",
     "category": "Developer Tools",
     "capabilities": [

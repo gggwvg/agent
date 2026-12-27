@@ -4,7 +4,7 @@
 
 ## 项目
 
-Agent 是一个技能包。当前只发布一个技能：`wj-optimize-docs`。对外暴露的技能、插件、规则和发布包统一使用 `wj-` 前缀。
+Agent 是一个技能包。当前技能：`wj-optimize-docs`、`wj-update-deps`。对外暴露的技能、插件、规则和发布包统一使用 `wj-` 前缀。
 
 ## 仓库地图
 

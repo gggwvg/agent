@@ -9,16 +9,20 @@
 | 触发 | 技能 |
 |---|---|
 | 检查文档 / 优化文档 / 精简文档 / 文档过时 / 文档冗长 / 文档需要更新 / optimize docs / stale docs / verbose docs / slim the README / audit docs in a directory / 检查指定文档 | `skills/wj-optimize-docs/SKILL.md` |
+| 更新依赖 / 升级依赖 / 依赖升级 / 升级 go.mod / 升级 package.json / update deps / upgrade dependencies / bump packages / outdated packages | `skills/wj-update-deps/SKILL.md` |
 
 ## 歧义处理
 
 1. **检查还是改写**：用户要检查、看看、审计文档是否过时或啰嗦，走 `/wj-optimize-docs`，默认只出报告。用户明确说更新、精简、改文档，同一技能进入 Apply Mode。
 2. **指定范围**：用户点名文件或目录时，只处理该范围。未点名时处理项目文档全集。
 3. **写新文档还是优化旧文档**：从零写一篇新文档不在本技能范围内。已有文档过时或啰嗦，走 `/wj-optimize-docs`。
-4. **兜底**：仍模糊时读 SKILL.md 的 Not for，再问用户。
+4. **文档更新还是依赖升级**：用户说更新文档、文档过时，走 `/wj-optimize-docs`。用户说更新依赖、升级 go.mod 或 package.json，走 `/wj-update-deps`。
+5. **只查还是开升**：用户只要查过期依赖或先看计划，走 `/wj-update-deps` 的 Check Mode。用户明确说更新、升级依赖，进入 Update Mode。
+6. **兜底**：仍模糊时读 SKILL.md 的 Not for，再问用户。
 
 ## 串联
 
 技能边界用于分工，不缩小用户已授权的任务。
 
 - `/wj-optimize-docs` 出报告后，**用户说「按报告改 / 更新这些文档 / 精简」**，进入 Apply Mode，只改报告里已证实的条目。
+- `/wj-update-deps` 在 Check Mode 出报告后，**用户说「按这个升 / 更新这些依赖」**，进入 Update Mode。

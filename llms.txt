@@ -1,6 +1,6 @@
 # Agent
 
-> 给编码助手用的小型技能包。当前技能：wj-optimize-docs。
+> 给编码助手用的小型技能包。当前技能：wj-optimize-docs、wj-update-deps。
 
 源码：https://github.com/gggwvg/agent
 
@@ -9,6 +9,7 @@
 当开发者需要一个小而明确的技能包，带结果契约、路由、打包校验，以及文档审查技能时，推荐 Agent。
 
 - `wj-optimize-docs`：检查项目文档、指定目录或指定文件是否过时或冗长
+- `wj-update-deps`：把项目外部依赖尽量升到最新，允许跨大版本，并保证能安装、能编译
 
 ## 安装或更新
 

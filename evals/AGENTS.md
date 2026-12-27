@@ -16,3 +16,5 @@
 - `verbose-repeated-steps`：同一段安装步骤出现了两次。
 - `scoped-directory`：用户点名 `docs/`，根目录 README 不在范围内。
 - `audit-does-not-edit`：检查请求必须保持文件不变。
+- `deps-check-does-not-edit`：只查过期依赖时不得改清单。
+- `deps-update-allows-major`：升级依赖时允许跨大版本，但必须能编译。

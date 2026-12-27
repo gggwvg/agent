@@ -13,6 +13,7 @@ Match the user's intent to the right skill, read the matching section below, and
 | Skill | Intent |
 |---|---|
 | wj-optimize-docs | Doc audit, stale documentation, verbose docs, slim README, check a docs directory or named files |
+| wj-update-deps | Upgrade project dependencies to latest compatible versions, including majors, across Go, Node, and other stacks |
 <!-- routing-table:end -->
 
 ## How This Works

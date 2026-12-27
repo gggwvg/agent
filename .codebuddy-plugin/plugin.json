@@ -1,7 +1,7 @@
 {
   "name": "wj-agent",
   "version": "0.1.0",
-  "description": "wj-agent skill pack for CodeBuddy: wj-optimize-docs.",
+  "description": "wj-agent skill pack for CodeBuddy: wj-optimize-docs, wj-update-deps.",
   "author": {
     "name": "王健"
   },

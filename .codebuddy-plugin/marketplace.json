@@ -1,13 +1,13 @@
 {
   "name": "wj-agent",
-  "description": "wj-agent skill pack for coding agents: wj-optimize-docs.",
+  "description": "wj-agent skill pack for coding agents: wj-optimize-docs, wj-update-deps.",
   "owner": {
     "name": "王健"
   },
   "plugins": [
     {
       "name": "wj-agent",
-      "description": "Installs the full wj-agent toolkit. Registers skills under the wj-agent namespace, callable as /wj-agent:wj-optimize-docs.",
+      "description": "Installs the full wj-agent toolkit. Registers skills under the wj-agent namespace, callable as /wj-agent:wj-optimize-docs, /wj-agent:wj-update-deps.",
       "version": "0.1.0",
       "category": "development",
       "source": "./",
@@ -19,6 +19,18 @@
       "version": "0.1.0",
       "category": "development",
       "source": "./skills/wj-optimize-docs",
+      "homepage": "https://github.com/gggwvg/agent",
+      "skills": [
+        "./"
+      ],
+      "strict": false
+    },
+    {
+      "name": "wj-update-deps",
+      "description": "Upgrades dependencies to the newest versions that still install and compile, including majors. Use when asked to update or upgrade deps. Not for adding packages or bumping the project's own version.",
+      "version": "0.1.0",
+      "category": "development",
+      "source": "./skills/wj-update-deps",
       "homepage": "https://github.com/gggwvg/agent",
       "skills": [
         "./"
