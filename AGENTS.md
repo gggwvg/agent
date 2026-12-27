@@ -12,6 +12,7 @@ Agent 是一个技能包。当前只发布一个技能：`wj-optimize-docs`。�
 - `skills/RESOLVER.md`：触发词和路由表。
 - `rules/`：共用行为规则。`rules/wj-durable-context.md` 会复制进每个引用它的技能。
 - `.claude-plugin/marketplace.json`：**生成文件**。运行 `make regenerate`。
+- `.codebuddy-plugin/marketplace.json` 和 `.codebuddy-plugin/plugin.json`：**生成文件**，给 CodeBuddy / WorkBuddy 插件安装用。
 - `.agents/plugins/marketplace.json`：**生成文件**，Codex marketplace。
 - `plugins/wj-agent/`：**生成文件**，插件树。
 - `packaging.allowlist`：默认拒绝清单，只有列上的路径会进入 `wj-agent.zip`。

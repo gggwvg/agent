@@ -85,6 +85,27 @@ def claude_marketplace(root: Path, version: str, skills: list[dict[str, str]]) -
     return dump_json(payload)
 
 
+def codebuddy_marketplace(root: Path, version: str, skills: list[dict[str, str]]) -> str:
+    payload = json.loads(claude_marketplace(root, version, skills))
+    payload.pop("$schema", None)
+    return dump_json(payload)
+
+
+def codebuddy_plugin(version: str, skills: list[dict[str, str]]) -> str:
+    skill_list = ", ".join(skill["name"] for skill in skills)
+    payload = {
+        "name": PACK_NAME,
+        "version": version,
+        "description": f"{PACK_NAME} skill pack for CodeBuddy: {skill_list}.",
+        "author": {"name": "王健"},
+        "homepage": HOMEPAGE,
+        "repository": HOMEPAGE,
+        "license": "MIT",
+        "skills": "./skills/",
+    }
+    return dump_json(payload)
+
+
 def agents_marketplace() -> str:
     payload = {
         "name": PACK_NAME,
@@ -166,6 +187,8 @@ def planned_files(root: Path) -> dict[Path, str | bytes]:
     skills = load_skills(root)
     planned: dict[Path, str | bytes] = {
         root / ".claude-plugin" / "marketplace.json": claude_marketplace(root, version, skills),
+        root / ".codebuddy-plugin" / "marketplace.json": codebuddy_marketplace(root, version, skills),
+        root / ".codebuddy-plugin" / "plugin.json": codebuddy_plugin(version, skills),
         root / ".agents" / "plugins" / "marketplace.json": agents_marketplace(),
         root / PLUGIN_DIR / ".codex-plugin" / "plugin.json": codex_plugin(version, skills),
         root / PLUGIN_DIR / "plugin.json": antigravity_plugin(version, skills),

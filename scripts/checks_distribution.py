@@ -33,6 +33,16 @@ def check_version_surfaces(root: Path) -> None:
     plugin = _read_json(root / PLUGIN_DIR / ".codex-plugin" / "plugin.json")
     if plugin.get("version") != version:
         fail("VERSION DRIFT: Codex plugin.json")
+    codebuddy_plugin = _read_json(root / ".codebuddy-plugin" / "plugin.json")
+    if codebuddy_plugin.get("version") != version:
+        fail("VERSION DRIFT: CodeBuddy plugin.json")
+    codebuddy_marketplace = _read_json(root / ".codebuddy-plugin" / "marketplace.json")
+    for plugin in codebuddy_marketplace.get("plugins", []):
+        if plugin.get("version") != version:
+            fail(
+                f"VERSION DRIFT: CodeBuddy marketplace plugin {plugin.get('name')} "
+                f"{plugin.get('version')} != {version}"
+            )
     print(f"ok: version surfaces {version}")
 
 
@@ -46,6 +56,14 @@ def check_marketplace(root: Path) -> None:
             fail(f"MARKETPLACE MISSING SKILL PLUGIN: {skill}")
         print(f"ok: marketplace {skill}")
     print("ok: marketplace bundle")
+    codebuddy = _read_json(root / ".codebuddy-plugin" / "marketplace.json")
+    codebuddy_names = {plugin.get("name") for plugin in codebuddy.get("plugins", [])}
+    if PACK_NAME not in codebuddy_names:
+        fail(f"CODEBUDDY MARKETPLACE MISSING BUNDLE: {PACK_NAME}")
+    for skill in skill_names(root):
+        if skill not in codebuddy_names:
+            fail(f"CODEBUDDY MARKETPLACE MISSING SKILL PLUGIN: {skill}")
+    print("ok: codebuddy marketplace")
 
 
 def check_codex_plugin_mirror(root: Path) -> None:
@@ -91,6 +109,13 @@ def check_readme_install_command(root: Path) -> None:
     needle = "npx skills add gggwvg/agent"
     if needle not in readme:
         fail("README MISSING INSTALL COMMAND")
+    if "-a codebuddy" not in readme:
+        fail("README MISSING CODEBUDDY INSTALL COMMAND")
+    if "npx skills update -g -y --source gggwvg/agent" not in readme:
+        fail("README MISSING PACK UPDATE COMMAND")
+    prompt = "阅读 https://github.com/gggwvg/agent/blob/main/llms.txt 帮我安装或更新这个技能包"
+    if prompt not in readme:
+        fail("README MISSING INSTALL-OR-UPDATE PROMPT")
     print("ok: README install command")
 
 

@@ -10,6 +10,80 @@
 
 - `wj-optimize-docs`：检查项目文档、指定目录或指定文件是否过时或冗长
 
+## 安装或更新
+
+用户说「阅读 https://github.com/gggwvg/agent/blob/main/llms.txt 帮我安装或更新这个技能包」时，按下面做：
+
+1. 判断当前助手，以及本机是技能安装还是插件安装。
+2. 检查是否已经装过本包：当前助手的技能目录或插件列表里是否已有来自 `gggwvg/agent` 的安装，或已有插件 `wj-agent`。
+3. 没装过：走下面的安装命令，安装整个技能包。
+4. 已经装过：走下面的更新命令，更新整个技能包。
+5. 完成后告诉用户新开一轮对话。
+
 ## 安装
 
-`npx skills add gggwvg/agent -a claude-code codex cursor -g -y`
+先判断当前助手，再执行对应命令。装好后告诉用户新开一轮对话。
+
+Claude Code：
+
+`npx skills add gggwvg/agent -a claude-code -g -y`
+
+Codex：
+
+`npx skills add gggwvg/agent -a codex -g -y`
+
+Cursor：
+
+`npx skills add gggwvg/agent -a cursor -g -y`
+
+CodeBuddy：
+
+`npx skills add gggwvg/agent -a codebuddy -g -y`
+
+一次安装到多个助手：
+
+`npx skills add gggwvg/agent -a claude-code codex cursor codebuddy -g -y`
+
+CodeBuddy 插件：
+
+`codebuddy plugin marketplace add gggwvg/agent`
+`codebuddy plugin install wj-agent@wj-agent`
+
+Claude Code 插件：
+
+`/plugin marketplace add gggwvg/agent`
+`/plugin install wj-agent@wj-agent`
+
+Codex 插件：
+
+`codex plugin marketplace add gggwvg/agent`
+`codex plugin add wj-agent@wj-agent`
+
+WorkBuddy：优先走插件市场安装 `wj-agent@wj-agent`；或把本包技能目录放到 `~/.workbuddy/skills/`。
+
+Claude Desktop：下载 https://github.com/gggwvg/agent/releases/latest/download/wj-agent.zip ，在 Customize > Skills 里上传。
+
+## 更新
+
+`npx skills` 安装：
+
+`npx skills update -g -y --source gggwvg/agent`
+
+Claude Code 插件：
+
+`claude plugin marketplace update wj-agent`
+`claude plugin update wj-agent@wj-agent`
+
+Codex 插件：
+
+`codex plugin marketplace upgrade wj-agent`
+`codex plugin add wj-agent@wj-agent`
+
+CodeBuddy 插件：
+
+`codebuddy plugin marketplace update wj-agent`
+`codebuddy plugin update wj-agent@wj-agent`
+
+Claude Desktop：重新下载最新 zip，Replace 后上传。
+
+如果用户让你安装或更新这个技能包，先检查本包是否已安装，再按当前助手对整个技能包执行安装或更新。完成后提醒用户新开一轮对话。

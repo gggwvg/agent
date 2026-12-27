@@ -1,0 +1,12 @@
+{
+  "name": "wj-agent",
+  "version": "0.1.0",
+  "description": "wj-agent skill pack for CodeBuddy: wj-optimize-docs.",
+  "author": {
+    "name": "王健"
+  },
+  "homepage": "https://github.com/gggwvg/agent",
+  "repository": "https://github.com/gggwvg/agent",
+  "license": "MIT",
+  "skills": "./skills/"
+}
