@@ -1,0 +1,20 @@
+{
+  "name": "agent",
+  "interface": {
+    "displayName": "Agent"
+  },
+  "plugins": [
+    {
+      "name": "agent",
+      "source": {
+        "source": "local",
+        "path": "./plugins/agent"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

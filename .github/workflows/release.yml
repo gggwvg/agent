@@ -1,0 +1,30 @@
+name: release
+on:
+  release:
+    types: [published]
+concurrency:
+  group: release-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  upload-zip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Assert release tag matches VERSION
+        run: test "v$(cat VERSION)" = "${{ github.event.release.tag_name }}"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.15"
+      - name: Install pytest
+        run: python3 -m pip install pytest
+      - name: Install zip
+        run: sudo apt-get update && sudo apt-get install -y zip unzip
+      - run: make test
+      - run: make package
+      - name: Upload agent.zip
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/agent.zip

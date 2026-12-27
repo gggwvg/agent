@@ -1,0 +1,15 @@
+# Allowlist for `make package`. Default-deny: only paths matching one of these
+# patterns ship in agent.zip. New skills and shippable assets must be added
+# here explicitly.
+#
+# Pattern syntax:
+#   exact/path/file.ext   -- exact file match
+#   prefix/**             -- everything under prefix/, recursively
+#   *.glob                -- fnmatch over the full path
+
+LICENSE
+README.md
+README_CN.md
+rules/**
+scripts/setup-rule.sh
+skills/**

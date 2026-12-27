@@ -1,0 +1,27 @@
+{
+  "name": "@gggwvg/agent",
+  "version": "0.1.0",
+  "description": "Agent skill pack for Claude Code, Codex, Cursor, and compatible coding agents.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gggwvg/agent.git"
+  },
+  "homepage": "https://github.com/gggwvg/agent",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor"
+  ],
+  "files": [
+    "LICENSE",
+    "llms.txt",
+    "README.md",
+    "rules",
+    "scripts/setup-rule.sh",
+    "skills",
+    "!**/__pycache__/**",
+    "!**/*.pyc"
+  ]
+}

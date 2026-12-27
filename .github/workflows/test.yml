@@ -1,0 +1,23 @@
+name: test
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.15"
+      - name: Install pytest
+        run: python3 -m pip install pytest
+      - name: Install zip
+        run: sudo apt-get update && sudo apt-get install -y zip unzip
+      - run: make test

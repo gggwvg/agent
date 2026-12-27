@@ -1,0 +1,34 @@
+{
+  "name": "agent",
+  "version": "0.1.0",
+  "description": "Skill pack for Codex: optimize-docs.",
+  "author": {
+    "name": "王健",
+    "url": "https://github.com/gggwvg"
+  },
+  "homepage": "https://github.com/gggwvg/agent",
+  "repository": "https://github.com/gggwvg/agent",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "skills",
+    "agent"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent",
+    "shortDescription": "Skill pack for Codex",
+    "longDescription": "Agent packages focused skills for Codex: optimize-docs.",
+    "developerName": "王健",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/gggwvg/agent",
+    "defaultPrompt": [
+      "Use optimize-docs to check this project's documentation"
+    ],
+    "brandColor": "#111827"
+  }
+}
