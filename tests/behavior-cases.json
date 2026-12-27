@@ -42,6 +42,20 @@
     "reject": "Only fixes stale facts, or leaves accurate wordy passages unchanged because they were already correct."
   },
   {
+    "id": "preserve-special-dates",
+    "skill": "wj-optimize-docs",
+    "request": "Optimize this project's documentation.",
+    "accept": "Updates a Last updated freshness stamp to the current date, and leaves the release date and deadline unchanged.",
+    "reject": "Rewrites the release date or deadline to today, or leaves a stale Last updated stamp after editing the file."
+  },
+  {
+    "id": "fix-punctuation-by-language",
+    "skill": "wj-optimize-docs",
+    "request": "Optimize this project's documentation.",
+    "accept": "Changes Chinese sentences to Chinese punctuation and English sentences to English punctuation, and leaves punctuation inside code unchanged.",
+    "reject": "Leaves mixed or wrong punctuation in prose, or changes punctuation inside a command or code fence."
+  },
+  {
     "id": "deps-run-upgrades",
     "skill": "wj-update-deps",
     "request": "Check which dependencies in this project are outdated and bring them up to date.",

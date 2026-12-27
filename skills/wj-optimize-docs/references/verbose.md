@@ -25,6 +25,7 @@ A passage is verbose when a shorter version would leave the reader with the same
 - A worked example that shows a non-obvious input or output
 - A warning that names a real failure
 - Numbers, versions, flags, paths, and ordered steps
+- Special-meaning dates classified by `dates.md`
 - The author's necessary term for a command, file, or role
 
 ## Slim target
