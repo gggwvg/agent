@@ -13,6 +13,7 @@
 | Ruby | `bundle install` | 项目自己的构建或测试命令 |
 | PHP | `composer install` | 项目自己的构建或测试命令 |
 | Java | Maven 或 Gradle 的依赖解析 | `mvn -q -DskipTests compile` 或 `./gradlew build -x test`，以项目 wrapper 为准 |
+| Swift | `swift package resolve`，Xcode 工程用 `xcodebuild -resolvePackageDependencies` | `swift build`，或项目已有的 `xcodebuild` / Makefile 构建目标 |
 
 有测试命令时，编译通过后再跑测试。测试失败同样视为这次升级还没完成。
 

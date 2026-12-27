@@ -12,8 +12,8 @@ dispatch_intent: "Upgrade project dependencies to latest compatible versions, in
 ## Outcome Contract
 
 - Outcome: 范围内的外部依赖尽量升到最新稳定版，项目仍能安装并正常编译。
-- Done when: 每个范围内的清单都处理完；能升的已写入清单和 lockfile；升不了的有原因；项目的安装和编译命令已跑过且通过。
-- Evidence: `scripts/list_manifests.py` 的清单、升级前后的版本、changelog 或 release note、安装和编译命令的实际输出。
+- Done when: `scripts/list_manifests.py` 发现的每个清单都处理完，包括 Swift；每个 Go 直接依赖都查过 `/vN` 后继路径；能升的已写入清单和 lockfile；升不了的有原因；项目的安装和编译命令已跑过且通过。
+- Evidence: `scripts/list_manifests.py` 的清单、升级前后的版本、Go `/vN` 探测结果、changelog 或 release note、安装和编译命令的实际输出。
 - Output: 用用户的语言给出最终升级结果、保留项和验证结果。
 
 ## Durable Context Preflight
@@ -45,7 +45,7 @@ python3 scripts/list_manifests.py --root <project> --dir <directory>
 调用本技能就是授权改清单和 lockfile。不要停在过期依赖报告。
 
 1. 读清单、lockfile、包管理器声明和工具链版本。`package.json` 的 `packageManager` 优先于 lockfile 猜测。
-2. 查出每个直接依赖的当前版本和最新稳定版。预发布版默认不选，除非当前就是预发布，或用户点名要。
+2. 查出每个直接依赖的当前版本和最新稳定版。预发布版默认不选，除非当前就是预发布，或用户点名要。Go 依赖还要按 `references/ecosystems.md` 探测 `/vN` 后继路径；`go list -m -u` 显示已最新，不等于没有更大版本。
 3. 默认升到最新稳定版，允许跨大版本。用户明确说只升 patch 或 minor 时，才收窄范围。
 4. 跨大版本前先读 `references/majors.md`：changelog、迁移说明、运行时要求。
 5. 用该技术栈自己的包管理器改版本并刷新 lockfile。保留原有的 `^`、`~`、精确版本写法，只改版本号。
@@ -70,6 +70,8 @@ python3 scripts/list_manifests.py --root <project> --dir <directory>
 |---|---|
 | `npm update` 只在现有 semver 范围内移动，大版本没动 | 要到最新版时改清单上的目标版本，再安装 |
 | Go 的大版本换了 module path，`go get -u` 不会自动跨过去 | 改到 `/vN` 路径，并更新本仓库里的 import |
+| `go list -m -u` 显示某个 Go 依赖已是最新 | 继续探测 `<module>/v2`、`/v3` 等后继路径。同一路径上的最新版不是最终答案 |
+| 仓库里有 `Package.swift` 或 `Package.resolved`，清单结果里却没有 Swift | 以脚本输出为准之前先重跑脚本。Swift 清单漏了就不能宣布完成 |
 | 最新版要求更新的 Node 或 Go，当前环境没有 | 不要假装已升级。报告工具链缺口，或退到当前工具链能编译的最新版 |
 | 一个依赖升完编译失败，其余依赖其实能升 | 只回退或修好失败的那一项，再验证整个项目 |
 | 技能只列出过期依赖，没有改清单 | 调用本技能就要完成升级和验证 |

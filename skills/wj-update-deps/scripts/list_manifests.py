@@ -44,6 +44,7 @@ MANIFEST_ECOSYSTEM = {
     "pom.xml": "java-maven",
     "build.gradle": "java-gradle",
     "build.gradle.kts": "java-gradle",
+    "Package.swift": "swift",
 }
 
 LOCKFILE_MANAGER = {
@@ -59,11 +60,16 @@ LOCKFILE_MANAGER = {
     "Pipfile.lock": "pipenv",
     "Gemfile.lock": "bundler",
     "composer.lock": "composer",
+    "Package.resolved": "swift",
 }
 
 
 def is_skipped_dir(name: str) -> bool:
-    return name in SKIP_DIR_NAMES or name.startswith(".")
+    return (
+        name in SKIP_DIR_NAMES
+        or name.startswith(".")
+        or name.startswith("DerivedData")
+    )
 
 
 def iter_files(root: Path):
@@ -112,7 +118,11 @@ def nearby_lockfiles(manifest: Path) -> list[str]:
 
 def collect(root: Path, start: Path) -> list[dict]:
     manifests = []
+    swift_manifest_dirs = set()
+    resolved_files = []
     for path in iter_files(start):
+        if path.name == "Package.resolved":
+            resolved_files.append(path)
         ecosystem = MANIFEST_ECOSYSTEM.get(path.name)
         if not ecosystem:
             continue
@@ -123,7 +133,19 @@ def collect(root: Path, start: Path) -> list[dict]:
         }
         if ecosystem == "node":
             entry["package_manager"] = detect_node_manager(path)
+        if ecosystem == "swift":
+            swift_manifest_dirs.add(path.parent.resolve())
         manifests.append(entry)
+    for path in resolved_files:
+        if path.parent.resolve() in swift_manifest_dirs:
+            continue
+        manifests.append(
+            {
+                "path": relpath(root, path),
+                "ecosystem": "swift",
+                "lockfiles": ["Package.resolved"],
+            }
+        )
     manifests.sort(key=lambda item: item["path"])
     return manifests
 

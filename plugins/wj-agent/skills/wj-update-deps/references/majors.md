@@ -25,10 +25,13 @@
 
 Go 的 v2 及以上通常要改 module path，例如 `example.com/mod` 变成 `example.com/mod/v2`。
 
-1. 确认目标大版本的 module path。
-2. 更新 `go.mod`。
-3. 更新本仓库里对应的 import。
-4. `go mod tidy` 后编译。
+`go list -m -u` 和 `go get -u` 都不会自动跨到新的 `/vN` 路径。每个直接依赖都要先探测后继路径，再决定是否升级。
+
+1. 按 `ecosystems.md` 查出当前可用的最高 `/vN` 路径。
+2. 确认目标大版本的 module path。
+3. 更新 `go.mod`。
+4. 更新本仓库里对应的 import。
+5. `go mod tidy` 后编译。
 
 只改版本号、不改 path，通常得不到真正的 Go 大版本。
 
