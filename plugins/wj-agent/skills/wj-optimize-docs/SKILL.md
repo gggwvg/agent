@@ -12,7 +12,7 @@ Invoking this skill updates the docs in scope: fix stale claims, then slim redun
 ## Outcome Contract
 
 - Outcome: in-scope documents match the current repository, and redundant or wordy passages are as short as they can be without losing meaning.
-- Done when: stale claims are fixed, every verbose passage is either left because cutting it would change meaning or rewritten to a shorter equivalent, and the touched files have been re-read.
+- Done when: stale claims are fixed, every in-scope file has had a slimming pass, every verbose passage is either left because cutting it would change meaning or rewritten to a shorter equivalent, and the touched files have been re-read.
 - Evidence: the inventory from `scripts/list_docs.py`, the document text, the matching code or manifests, and a before/after comparison of each changed passage.
 - Output: the files changed and a short summary of the final edits, in the user's language.
 
@@ -45,8 +45,8 @@ If a named path is missing, stop and say so. Do not silently widen the scope.
 Read each in-scope document. Compare claims with the current repository. Then load `references/rewrite.md` and write the edits.
 
 - **Stale**: load `references/stale.md`. A finding needs a doc claim and a current fact that disagree.
-- **Verbose**: load `references/verbose.md`. A passage is verbose when a shorter wording keeps the same actions, constraints, conditions, and facts.
-- **Clean**: neither class applies. Leave the file unchanged.
+- **Verbose**: load `references/verbose.md`. A passage is verbose when a shorter wording keeps the same actions, constraints, conditions, and facts. Accurate text can still be verbose. A file that needed no stale fix still gets the slimming pass.
+- **Unchanged**: leave a file only after both the stale check and the slimming pass found nothing to cut. "Accurate" is not a reason to skip slimming.
 
 Do not flag historical records such as `CHANGELOG.md` as stale merely because they describe the past, unless the user named that file and it presents a past command as the current one.
 
@@ -71,6 +71,8 @@ Invoking this skill is authorization to edit the in-scope docs. Do not stop at a
 | Two docs disagree and the code matches neither | Fix both against the code. Do not pick a winner without evidence |
 | A shorter sentence dropped "only", "unless", a default, or a version bound | That is a meaning change. Restore the missing condition |
 | The skill only returned a report | Invoking the skill means write the final docs |
+| Docs matched the code, so slimming was skipped | Accuracy does not skip slimming. Cut redundant and wordy passages on every in-scope file |
+| A long accurate paragraph was left because it was "already clear" | If a shorter wording keeps every fact and condition, rewrite it |
 
 ## Output
 
@@ -80,5 +82,5 @@ In the user's language:
 - Files changed
 - Stale fixes: what was wrong and what it is now
 - Slimmed passages: short before/after
-- Left unchanged: files that were already accurate and concise
+- Left unchanged: files that were already accurate, and that the slimming pass could not shorten without losing meaning
 - Out of scope: nearby docs that were not touched

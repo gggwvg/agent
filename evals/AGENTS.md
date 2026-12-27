@@ -17,5 +17,6 @@
 - `scoped-directory`：用户点名 `docs/`，只改该目录，根目录 README 不动。
 - `optimize-writes-docs`：调用文档技能后直接改文件，并给出最终 diff。
 - `slim-preserves-meaning`：精简文档时删掉重复步骤，但保留原来的条件和准确性。
+- `bare-invoke-slims`：只调用 `/wj-optimize-docs`、没有额外说明时，也要精简已经准确但啰嗦的段落，并保留命令、默认值和条件。
 - `deps-run-upgrades`：调用依赖技能后直接升级并验证编译。
 - `deps-update-allows-major`：升级依赖时允许跨大版本，但必须能编译。

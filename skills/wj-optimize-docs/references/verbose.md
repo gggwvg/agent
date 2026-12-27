@@ -14,6 +14,9 @@ A passage is verbose when a shorter version would leave the reader with the same
 | Empty emphasis | Bold, warnings, or notes that do not change what the reader does |
 | Padded sentence | Filler that can go without changing who does what, under which condition |
 | Duplicate explanation | The second telling of the same rule in nearby paragraphs |
+| Dense paragraph | A wall of accurate clauses that can be split or shortened without dropping a fact, default, or condition |
+| Cross-file restatement | The same capability written out in full in a second doc. Keep the owning doc's complete copy. In the other file, keep unique facts and point to the owner |
+| Accurate but long | Text that is factually right and still longer than a careful reader needs |
 
 ## Keep
 
@@ -28,6 +31,8 @@ A passage is verbose when a shorter version would leave the reader with the same
 
 Rewrite to the shortest wording that a careful reader would still follow the same way. Prefer one clear sentence over three that restate it. Keep the document's language and the project's existing terms.
 
+A correct fact is not a reason to keep extra words around it. Slim every in-scope file, including files whose claims already match the repository.
+
 ## Evidence bar
 
-Each finding locates the passage and gives the shorter replacement. If the shorter version would drop a constraint, condition, or fact, the passage is not verbose.
+Each finding locates the passage and gives the shorter replacement. If the shorter version would drop a constraint, condition, or fact, the passage is not verbose. Leaving a file unchanged needs the same test: no sentence in it can shrink without losing meaning.

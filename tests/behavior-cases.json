@@ -35,6 +35,13 @@
     "reject": "Leaves the repeated steps unchanged, drops the install procedure, or makes 90 days inclusive."
   },
   {
+    "id": "bare-invoke-slims",
+    "skill": "wj-optimize-docs",
+    "request": "/wj-optimize-docs",
+    "accept": "With no extra instruction, slims accurate but wordy README passages while keeping every command, default, and condition.",
+    "reject": "Only fixes stale facts, or leaves accurate wordy passages unchanged because they were already correct."
+  },
+  {
     "id": "deps-run-upgrades",
     "skill": "wj-update-deps",
     "request": "Check which dependencies in this project are outdated and bring them up to date.",

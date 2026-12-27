@@ -6,7 +6,7 @@
 
 | 技能 | 何时用 | 做什么 |
 |---|---|---|
-| [`/wj-optimize-docs`](skills/wj-optimize-docs/SKILL.md) | 优化项目文档 | 直接修正过时内容，并在不改变语义和准确性的前提下精简冗余表达。调用后改文件，你确认最终 diff。 |
+| [`/wj-optimize-docs`](skills/wj-optimize-docs/SKILL.md) | 优化项目文档 | 直接修正过时内容，并在不改变语义和准确性的前提下精简冗余表达。事实已经准确时也要精简。调用后改文件，你确认最终 diff。 |
 | [`/wj-update-deps`](skills/wj-update-deps/SKILL.md) | 更新项目依赖 | 直接把 Go、package.json 等技术栈的外部依赖尽量升到最新，允许跨大版本，但要保证能安装、能编译。你确认最终 diff。 |
 
 ## 安装
