@@ -1,25 +1,25 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "agent",
-  "description": "Skill pack for coding agents: optimize-docs.",
+  "name": "wj-agent",
+  "description": "wj-agent skill pack for coding agents: wj-optimize-docs.",
   "owner": {
     "name": "王健"
   },
   "plugins": [
     {
-      "name": "agent",
-      "description": "Installs the full Agent toolkit. Registers skills under the agent namespace, callable as /agent:optimize-docs.",
+      "name": "wj-agent",
+      "description": "Installs the full wj-agent toolkit. Registers skills under the wj-agent namespace, callable as /wj-agent:wj-optimize-docs.",
       "version": "0.1.0",
       "category": "development",
       "source": "./",
       "homepage": "https://github.com/gggwvg/agent"
     },
     {
-      "name": "agent-optimize-docs",
+      "name": "wj-optimize-docs",
       "description": "Finds stale or verbose project documentation and reports what to update or cut. Use when asked to check, audit, or slim docs, a docs directory, or named files. Not for writing new docs from scratch or rewriting code comments.",
       "version": "0.1.0",
       "category": "development",
-      "source": "./skills/optimize-docs",
+      "source": "./skills/wj-optimize-docs",
       "homepage": "https://github.com/gggwvg/agent",
       "skills": [
         "./"

@@ -1,1 +1,1 @@
-The run used the optimize-docs skill.
+The run used the wj-optimize-docs skill.

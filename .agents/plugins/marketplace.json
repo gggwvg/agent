@@ -1,14 +1,14 @@
 {
-  "name": "agent",
+  "name": "wj-agent",
   "interface": {
-    "displayName": "Agent"
+    "displayName": "wj-agent"
   },
   "plugins": [
     {
-      "name": "agent",
+      "name": "wj-agent",
       "source": {
         "source": "local",
-        "path": "./plugins/agent"
+        "path": "./plugins/wj-agent"
       },
       "policy": {
         "installation": "AVAILABLE",

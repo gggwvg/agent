@@ -1,9 +1,9 @@
 ---
-name: agent
-description: "Dispatcher for the Agent skill pack. Match the request to a skill, then follow that skill."
+name: wj-agent
+description: "Dispatcher for the wj-agent skill pack. Match the request to a skill, then follow that skill."
 ---
 
-# Agent: Skill Dispatcher
+# wj-agent: Skill Dispatcher
 
 Match the user's intent to the right skill, read the matching section below, and execute it.
 

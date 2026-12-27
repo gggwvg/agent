@@ -1,5 +1,5 @@
 {
-  "name": "@gggwvg/agent",
+  "name": "@gggwvg/wj-agent",
   "version": "0.1.0",
   "description": "Agent skill pack for Claude Code, Codex, Cursor, and compatible coding agents.",
   "license": "MIT",

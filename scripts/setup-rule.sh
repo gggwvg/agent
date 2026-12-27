@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Install an optional Agent rule into a host's persistent instructions.
 # Usage: bash scripts/setup-rule.sh <rule> <host>
-# Rules: anti-patterns | clarity | agent-routing
+# Rules: wj-anti-patterns | wj-clarity | wj-routing
 # Hosts: claude-code | cursor | codex
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -11,9 +11,17 @@ RULE="${1:-}"
 HOST="${2:-}"
 
 if [ -z "$RULE" ] || [ -z "$HOST" ]; then
-  echo "usage: bash scripts/setup-rule.sh <anti-patterns|clarity|agent-routing> <claude-code|cursor|codex>" >&2
+  echo "usage: bash scripts/setup-rule.sh <wj-anti-patterns|wj-clarity|wj-routing> <claude-code|cursor|codex>" >&2
   exit 2
 fi
+
+case "$RULE" in
+  wj-anti-patterns|wj-clarity|wj-routing) ;;
+  *)
+    echo "unknown rule: $RULE" >&2
+    exit 2
+    ;;
+esac
 
 SRC="$ROOT/rules/${RULE}.md"
 if [ ! -f "$SRC" ]; then
@@ -35,16 +43,16 @@ install_file() {
 
 case "$HOST" in
   claude-code)
-    install_file "${HOME}/.claude/rules/agent-${RULE}.md"
+    install_file "${HOME}/.claude/rules/${RULE}.md"
     ;;
   cursor)
-    install_file "${HOME}/.cursor/rules/agent-${RULE}.md"
+    install_file "${HOME}/.cursor/rules/${RULE}.md"
     ;;
   codex)
     dest="${HOME}/.codex/AGENTS.md"
     mkdir -p "$(dirname "$dest")"
-    marker_start="<!-- agent-rule:${RULE}:start -->"
-    marker_end="<!-- agent-rule:${RULE}:end -->"
+    marker_start="<!-- ${RULE}:start -->"
+    marker_end="<!-- ${RULE}:end -->"
     tmp="$(mktemp)"
     trap 'rm -f "$tmp"' EXIT
     if [ -f "$dest" ]; then

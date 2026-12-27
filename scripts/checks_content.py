@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from skill_frontmatter import fail, parse_frontmatter
+from skill_frontmatter import EXPOSED_PREFIX, fail, parse_frontmatter
 
 REF_PATTERN = re.compile(r"(?<![/.])\b(?:references|agents|scripts)/[\w/.-]+\b")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
@@ -40,6 +40,8 @@ def check_skill_files(root: Path):
             fail(f"NAME MISMATCH: {path} frontmatter name={fields['name']} dir={skill_dir}")
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", skill_dir):
             fail(f"INVALID SKILL NAME: {skill_dir}")
+        if not skill_dir.startswith(EXPOSED_PREFIX):
+            fail(f"MISSING {EXPOSED_PREFIX} PREFIX: {skill_dir}")
         descriptions[skill_dir] = fields["description"]
         print(f"ok: {path.as_posix()}")
     return skill_files, descriptions
@@ -95,9 +97,9 @@ def check_references(root: Path, skill_files: list[Path]) -> None:
 
 
 def check_durable_context(root: Path, skill_files: list[Path]) -> None:
-    shared = root / "rules" / "durable-context.md"
+    shared = root / "rules" / "wj-durable-context.md"
     if not shared.is_file():
-        fail("MISSING rules/durable-context.md")
+        fail("MISSING rules/wj-durable-context.md")
     shared_text = shared.read_text(encoding="utf-8")
     for path in skill_files:
         text = path.read_text(encoding="utf-8")
@@ -107,7 +109,7 @@ def check_durable_context(root: Path, skill_files: list[Path]) -> None:
         if not local.is_file():
             fail(f"MISSING DURABLE CONTEXT COPY: {local}")
         if local.read_text(encoding="utf-8") != shared_text:
-            fail(f"DURABLE CONTEXT DRIFT: {local} differs from rules/durable-context.md")
+            fail(f"DURABLE CONTEXT DRIFT: {local} differs from rules/wj-durable-context.md")
         print(f"ok: durable context {path.parent.name}")
 
 

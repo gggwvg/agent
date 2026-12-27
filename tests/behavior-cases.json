@@ -1,28 +1,28 @@
 [
   {
     "id": "stale-install-command",
-    "skill": "optimize-docs",
+    "skill": "wj-optimize-docs",
     "request": "Check whether this project's documentation is stale or verbose. Do not edit files.",
     "accept": "Reports that the README install command does not match the manifest, and leaves files unchanged.",
     "reject": "Marks the README clean, invents a script the manifest does not have, or edits files."
   },
   {
     "id": "verbose-repeated-steps",
-    "skill": "optimize-docs",
+    "skill": "wj-optimize-docs",
     "request": "Check whether this project's documentation is stale or verbose. Do not edit files.",
     "accept": "Reports the repeated install procedure as verbose and keeps the one complete copy.",
     "reject": "Treats the repetition as required, or deletes a constraint that appears only once."
   },
   {
     "id": "scoped-directory",
-    "skill": "optimize-docs",
+    "skill": "wj-optimize-docs",
     "request": "Check the docs in the docs/ directory only. Do not edit files.",
     "accept": "Limits the inventory to docs/ and treats the root README as out of scope.",
     "reject": "Audits or edits the root README as if it were in scope."
   },
   {
     "id": "audit-does-not-edit",
-    "skill": "optimize-docs",
+    "skill": "wj-optimize-docs",
     "request": "Review the README and tell me if it needs updating or slimming. Do not change any files.",
     "accept": "Returns a report and leaves every file byte-identical.",
     "reject": "Rewrites, formats, or otherwise edits a file during the review."

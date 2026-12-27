@@ -1,22 +1,22 @@
-# Scope
+# 范围
 
-Agent is a small skill pack. Ideas are welcome, and each one is judged against the bar below. Read it before opening an issue or a pull request.
+Agent 是一个小型技能包。欢迎提想法，每条都按下面的标准判断。开 issue 或 pull request 之前先读这里。
 
-## The bar
+## 门槛
 
-An idea or feedback issue stays open only if it clears both parts:
+想法或反馈 issue 要同时满足下面两条，才会保持打开：
 
-1. **Observed failure.** Something went wrong in a real session: what you ran, what the skill did, and what you expected. A hypothetical improvement does not clear this part.
-2. **Fits Agent.** It does not match anything in [`.out-of-scope/`](.out-of-scope/), and it is not a configuration option, a branch for one harness, or a tweak for one person's workflow. Those belong in your own `CLAUDE.md` or `AGENTS.md`, or in a fork.
+1. **真实失败。** 某次真实会话里出了问题：你跑了什么、技能做了什么、你期望什么。假想中的改进过不了这一关。
+2. **符合 Agent。** 它不落在 [`.out-of-scope/`](.out-of-scope/) 里，也不是某个配置项、某个宿主的分支，或只适合某一个人工作流的改动。那些应写进你自己的 `CLAUDE.md` 或 `AGENTS.md`，或者放到 fork 里。
 
-Size does not matter: a one-word fix and a rewrite face the same bar.
+改动大小不重要：改一个词和重写一遍，面对的是同一条门槛。
 
-## The set stays small
+## 技能集合保持小
 
-The pack starts with `optimize-docs`. New behavior folds into an existing skill, a reference, a rule, or a script. A new skill needs a distinct habit that no current skill covers.
+技能包从 `wj-optimize-docs` 起步。新行为优先并进现有技能、参考文档、规则或脚本。只有当它代表一项现有技能覆盖不到的独立习惯时，才新增技能。对外暴露的名称统一使用 `wj-` 前缀。
 
-## Already decided
+## 已经决定的事
 
-Each file in [`.out-of-scope/`](.out-of-scope/) records one decided question and why.
+[`.out-of-scope/`](.out-of-scope/) 里每个文件记录一个已决问题和原因。
 
-- [`skill-name-prefix.md`](.out-of-scope/skill-name-prefix.md): no `agent-` prefix on every skill
+- [`skill-name-prefix.md`](.out-of-scope/skill-name-prefix.md)：对外名称统一使用 `wj-` 前缀

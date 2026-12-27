@@ -30,9 +30,9 @@ def check_resolver(root: Path) -> None:
 
 
 def check_routing_rule(root: Path) -> None:
-    routing = root / "rules" / "agent-routing.md"
+    routing = root / "rules" / "wj-routing.md"
     if not routing.is_file():
-        fail("MISSING rules/agent-routing.md")
+        fail("MISSING rules/wj-routing.md")
     text = routing.read_text(encoding="utf-8")
     for name in skill_names(root):
         if name not in text:

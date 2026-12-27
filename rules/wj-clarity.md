@@ -1,4 +1,4 @@
-# Clarity
+# wj-clarity
 
 Clear everyday replies. Keep the user's voice.
 

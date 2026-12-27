@@ -1,15 +1,13 @@
-# Allowlist for `make package`. Default-deny: only paths matching one of these
-# patterns ship in agent.zip. New skills and shippable assets must be added
-# here explicitly.
+# `make package` 的允许清单。默认拒绝：只有匹配下列模式的路径会进入 wj-agent.zip。
+# 新增技能或需要发布的资源，必须显式写进这里。
 #
-# Pattern syntax:
-#   exact/path/file.ext   -- exact file match
-#   prefix/**             -- everything under prefix/, recursively
-#   *.glob                -- fnmatch over the full path
+# 模式语法：
+#   exact/path/file.ext   -- 精确匹配文件
+#   prefix/**             -- prefix/ 下的全部内容，递归
+#   *.glob                -- 对完整路径做 fnmatch
 
 LICENSE
 README.md
-README_CN.md
 rules/**
 scripts/setup-rule.sh
 skills/**

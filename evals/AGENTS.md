@@ -1,18 +1,18 @@
-# Evals Guide
+# 评测说明
 
-`evals/<case>/` holds end-to-end cases: a `prompt.md` with a self-contained request, and `graders/*.md` that score what the run produced. `tests/behavior-cases.json` is the source list of scenarios. `scripts/check_evals.py` checks layout only and never calls a model.
+`evals/<case>/` 放端到端用例：`prompt.md` 是自包含请求，`graders/*.md` 给实际跑出来的结果打分。`tests/behavior-cases.json` 是场景源列表。`scripts/check_evals.py` 只检查目录结构，不调用模型。
 
-Nothing under `evals/` ships in `agent.zip`.
+`evals/` 下的内容不会进入 `wj-agent.zip`。
 
-## Grader design
+## 评分设计
 
-- Every case has `graders/skill-fired.md` for the scenario's skill.
-- Literal checks belong in additional grader files when a later harness run needs them.
-- What only a reader can judge stays in a short rubric that quotes the case `accept` and `reject` text.
+- 每个用例都有 `graders/skill-fired.md`，对应该场景的技能。
+- 需要字面检查时，再加其他 grader 文件。
+- 只有读者能判断的部分，写成简短评分说明，并原样引用该用例的 `accept` 和 `reject` 文本。
 
-## Cases
+## 用例
 
-- `stale-install-command`: README names a script the manifest does not have.
-- `verbose-repeated-steps`: the same install procedure appears twice.
-- `scoped-directory`: the user names `docs/` and the root README is out of scope.
-- `audit-does-not-edit`: a check request must leave files unchanged.
+- `stale-install-command`：README 写了一个清单里没有的脚本。
+- `verbose-repeated-steps`：同一段安装步骤出现了两次。
+- `scoped-directory`：用户点名 `docs/`，根目录 README 不在范围内。
+- `audit-does-not-edit`：检查请求必须保持文件不变。

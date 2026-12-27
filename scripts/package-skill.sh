@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OUT="${1:-"$ROOT/dist/agent.zip"}"
+OUT="${1:-"$ROOT/dist/wj-agent.zip"}"
 case "$OUT" in
   /*) ;;
   *) OUT="$ROOT/$OUT" ;;
@@ -19,7 +19,11 @@ STAGE="$(mktemp -d)"
 VALIDATE_DIR="$(mktemp -d)"
 trap 'rm -f "$MANIFEST" "$FILTERED_MANIFEST"; rm -rf "$STAGE" "$VALIDATE_DIR"' EXIT
 
-git ls-files --cached --others --exclude-standard > "$MANIFEST"
+git ls-files --cached --others --exclude-standard | while IFS= read -r path; do
+  if [ -e "$path" ]; then
+    printf '%s\n' "$path"
+  fi
+done > "$MANIFEST"
 
 python3 "$ROOT/scripts/packaging_filter.py" "$ROOT/packaging.allowlist" \
   < "$MANIFEST" > "$FILTERED_MANIFEST"

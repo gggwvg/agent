@@ -24,7 +24,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y zip unzip
       - run: make test
       - run: make package
-      - name: Upload agent.zip
+      - name: Upload wj-agent.zip
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/agent.zip
+          files: dist/wj-agent.zip

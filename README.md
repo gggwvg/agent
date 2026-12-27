@@ -1,46 +1,54 @@
 # Agent
 
-A small skill pack for coding agents. Each skill is one habit, with an outcome contract, a routing table, and checks that keep the pack installable.
+给编码助手用的小型技能包。每个技能只做一件事，带结果契约、路由表，以及保证可安装的校验。对外暴露的技能、插件和规则统一使用 `wj-` 前缀。
 
-Current skill:
+当前技能：
 
-| Skill | When | What it does |
+| 技能 | 何时用 | 做什么 |
 |---|---|---|
-| [`/optimize-docs`](skills/optimize-docs/SKILL.md) | Checking project docs | Finds documentation that is stale or verbose, across the project, a directory, or named files. Reports first; edits only when asked. |
+| [`/wj-optimize-docs`](skills/wj-optimize-docs/SKILL.md) | 检查项目文档 | 找出过时或冗长的文档，范围可以是整个项目、指定目录或指定文件。默认只出报告，明确要求后才改文件。 |
 
-## Install
+## 安装
 
 ```bash
 npx skills add gggwvg/agent -a claude-code codex cursor -g -y
 ```
 
-Claude Code plugin:
+Claude Code 插件：
 
 ```bash
 /plugin marketplace add gggwvg/agent
-/plugin install agent@agent
+/plugin install wj-agent@wj-agent
 ```
 
-Codex plugin:
+Codex 插件：
 
 ```bash
 codex plugin marketplace add gggwvg/agent
-codex plugin add agent@agent
+codex plugin add wj-agent@wj-agent
 ```
 
-Claude Desktop: download the latest `agent.zip` from GitHub Releases and upload it under Customize > Skills.
+Claude Desktop：从 GitHub Releases 下载最新的 `wj-agent.zip`，在 Customize > Skills 里上传。
 
-## Add a skill
+可选规则：
 
-1. Copy `docs/skill-template.md` to `skills/<name>/SKILL.md`.
-2. Follow `docs/skill-design.md`.
-3. Update `skills/RESOLVER.md` and `rules/agent-routing.md`.
-4. Run `make regenerate` and `make test`.
+```bash
+bash scripts/setup-rule.sh wj-anti-patterns claude-code
+bash scripts/setup-rule.sh wj-clarity claude-code
+bash scripts/setup-rule.sh wj-routing claude-code
+```
 
-## Why
+## 新增技能
 
-A skill pack stays useful when each skill names the finish line, the evidence, and the cases where it should not fire. Deterministic work lives in scripts. Judgment stays in the skill. Generated metadata keeps install surfaces from drifting.
+1. 把 `docs/skill-template.md` 复制为 `skills/wj-<name>/SKILL.md`。
+2. 按 `docs/skill-design.md` 写。技能名必须以 `wj-` 开头。
+3. 更新 `skills/RESOLVER.md` 和 `rules/wj-routing.md`。
+4. 运行 `make regenerate` 和 `make test`。
 
-## License
+## 为什么这样做
+
+技能包要一直有用，每个技能都要写清做到什么算完成、依据是什么、什么情况下不该触发。确定性工作放进脚本，判断留在技能里。安装面用生成元数据，避免各处版本对不上。
+
+## 许可
 
 MIT

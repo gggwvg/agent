@@ -1,5 +1,5 @@
 ---
-name: optimize-docs
+name: wj-optimize-docs
 description: "Finds stale or verbose project documentation and reports what to update or cut. Use when asked to check, audit, or slim docs, a docs directory, or named files. Not for writing new docs from scratch or rewriting code comments."
 when_to_use: "优化文档, 精简文档, 文档过时, 文档冗长, 检查文档, 更新文档, optimize docs, stale docs, verbose docs, slim the README, audit docs"
 dispatch_intent: "Doc audit, stale documentation, verbose docs, slim README, check a docs directory or named files"
@@ -20,7 +20,7 @@ Check the docs in scope against the current project, then report what is outdate
 
 See [references/durable-context.md](references/durable-context.md) for scope and redaction rules.
 
-For `/optimize-docs`: current files, manifests, and command output override memory. A remembered flag, path, or version is a lead to re-verify.
+For `/wj-optimize-docs`: current files, manifests, and command output override memory. A remembered flag, path, or version is a lead to re-verify.
 
 ## Modes
 

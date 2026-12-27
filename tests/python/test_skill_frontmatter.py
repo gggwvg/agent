@@ -8,8 +8,8 @@ from skill_frontmatter import parse_frontmatter  # noqa: E402
 
 
 def test_optimize_docs_frontmatter():
-    fields = parse_frontmatter(ROOT / "skills" / "optimize-docs" / "SKILL.md")
-    assert fields["name"] == "optimize-docs"
+    fields = parse_frontmatter(ROOT / "skills" / "wj-optimize-docs" / "SKILL.md")
+    assert fields["name"] == "wj-optimize-docs"
     assert "Use when" in fields["description"]
     assert "Not for" in fields["description"]
     assert fields["dispatch_intent"]

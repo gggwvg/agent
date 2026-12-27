@@ -1,55 +1,57 @@
-# Skill Template
+# 技能模板
 
-Copy this into `skills/<name>/SKILL.md`. Replace every angle-bracket field. Keep the skeleton. Put mode playbooks and long catalogs in `references/`.
+把下面内容复制到 `skills/wj-<name>/SKILL.md`。替换所有尖括号字段，保留骨架。模式细则和长目录放进 `references/`。技能名必须以 `wj-` 开头。
+
+`description` 必须用英文，并包含 `Use when` 和 `Not for`，这是校验器的硬约束。正文可以用中文。
 
 ```markdown
 ---
-name: <skill-name>
+name: wj-<skill-name>
 description: "<Verb phrase of what it does>. Use when <triggers>. Not for <exclusions>."
-when_to_use: "<comma-separated trigger phrases, including Chinese aliases>"
+when_to_use: "<逗号分隔的触发短语，含中文别名>"
 dispatch_intent: "<short English intent line for the dispatcher table>"
 ---
 
-# <Title>: <one-line job>
+# <标题>：<一句话职责>
 
-<One sentence that names the target result.>
+<用一句话写出目标结果。>
 
 ## Outcome Contract
 
-- Outcome: <what changes for the user>
-- Done when: <observable finish line>
-- Evidence: <what must be read or run>
-- Output: <shape of the reply or artifact>
+- Outcome: <用户得到什么变化>
+- Done when: <可观察的完成线>
+- Evidence: <必须读过或跑过什么>
+- Output: <回复或产物的形状>
 
 ## Durable Context Preflight
 
-See [references/durable-context.md](references/durable-context.md) for scope and redaction rules.
+范围和脱敏规则见 [references/durable-context.md](references/durable-context.md)。
 
-<Skill-specific note: current repo state overrides memory.>
+<本技能补充：当前仓库状态覆盖记忆。>
 
 ## Modes
 
-- **Default Mode**: <when this runs and what it produces>
-- **Other Mode**: load `references/mode-<name>.md`.
+- **Default Mode**：<何时运行、产出什么>
+- **Other Mode**：加载 `references/mode-<name>.md`。
 
 ## Hard Rules
 
-- <must-obey constraint>
-- <must-obey constraint>
+- <必须遵守的约束>
+- <必须遵守的约束>
 
 ## Gotchas
 
-| What happened | Rule |
+| 出过的问题 | 规则 |
 |---|---|
-| <real failure> | <the correction> |
+| <真实失败> | <纠正方式> |
 
 ## Output
 
-<Plain Markdown fields in the user's language. No untagged fence around the reply template.>
+<用用户的语言写普通 Markdown 字段。回复模板不要包在无语言标记的代码围栏里。>
 ```
 
-After writing the skill:
+写完技能后：
 
-1. Add routing rows to `skills/RESOLVER.md` and `rules/agent-routing.md`.
-2. Run `make regenerate`.
-3. Run `make test`.
+1. 在 `skills/RESOLVER.md` 和 `rules/wj-routing.md` 补路由行。
+2. 运行 `make regenerate`。
+3. 运行 `make test`。

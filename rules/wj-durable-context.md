@@ -1,4 +1,4 @@
-# Durable Context Preflight
+# wj-durable-context
 
 Shared preamble for every skill that reads optional memory or prior-decision context. Each `SKILL.md` links to this file and then adds skill-specific guidance.
 

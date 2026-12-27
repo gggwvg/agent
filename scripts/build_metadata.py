@@ -18,13 +18,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from skill_frontmatter import (  # noqa: E402
+    PACK_NAME,
+    PLUGIN_DIR,
     iter_codex_source_files,
     parse_frontmatter,
     should_include_codex_mirror_file,
     skill_names,
 )
 
-PACK_NAME = "agent"
 HOMEPAGE = "https://github.com/gggwvg/agent"
 OWNER = {"name": "王健"}
 
@@ -47,13 +48,13 @@ def dump_json(data: dict) -> str:
 
 def claude_marketplace(root: Path, version: str, skills: list[dict[str, str]]) -> str:
     skill_list = ", ".join(skill["name"] for skill in skills)
-    namespaced = ", ".join(f"/agent:{skill['name']}" for skill in skills)
+    namespaced = ", ".join(f"/{PACK_NAME}:{skill['name']}" for skill in skills)
     plugins = [
         {
             "name": PACK_NAME,
             "description": (
-                f"Installs the full Agent toolkit. Registers skills under the agent "
-                f"namespace, callable as {namespaced}."
+                f"Installs the full {PACK_NAME} toolkit. Registers skills under the "
+                f"{PACK_NAME} namespace, callable as {namespaced}."
             ),
             "version": version,
             "category": "development",
@@ -64,7 +65,7 @@ def claude_marketplace(root: Path, version: str, skills: list[dict[str, str]]) -
     for skill in skills:
         plugins.append(
             {
-                "name": f"agent-{skill['name']}",
+                "name": skill["name"],
                 "description": skill["description"],
                 "version": version,
                 "category": "development",
@@ -77,7 +78,7 @@ def claude_marketplace(root: Path, version: str, skills: list[dict[str, str]]) -
     payload = {
         "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
         "name": PACK_NAME,
-        "description": f"Skill pack for coding agents: {skill_list}.",
+        "description": f"{PACK_NAME} skill pack for coding agents: {skill_list}.",
         "owner": OWNER,
         "plugins": plugins,
     }
@@ -87,11 +88,11 @@ def claude_marketplace(root: Path, version: str, skills: list[dict[str, str]]) -
 def agents_marketplace() -> str:
     payload = {
         "name": PACK_NAME,
-        "interface": {"displayName": "Agent"},
+        "interface": {"displayName": PACK_NAME},
         "plugins": [
             {
                 "name": PACK_NAME,
-                "source": {"source": "local", "path": "./plugins/agent"},
+                "source": {"source": "local", "path": f"./{PLUGIN_DIR}"},
                 "policy": {
                     "installation": "AVAILABLE",
                     "authentication": "ON_INSTALL",
@@ -108,22 +109,22 @@ def codex_plugin(version: str, skills: list[dict[str, str]]) -> str:
     payload = {
         "name": PACK_NAME,
         "version": version,
-        "description": f"Skill pack for Codex: {skill_list}.",
+        "description": f"{PACK_NAME} skill pack for Codex: {skill_list}.",
         "author": {"name": "王健", "url": "https://github.com/gggwvg"},
         "homepage": HOMEPAGE,
         "repository": HOMEPAGE,
         "license": "MIT",
-        "keywords": ["codex", "skills", "agent"],
+        "keywords": ["codex", "skills", PACK_NAME],
         "skills": "./skills/",
         "interface": {
-            "displayName": "Agent",
+            "displayName": PACK_NAME,
             "shortDescription": "Skill pack for Codex",
-            "longDescription": f"Agent packages focused skills for Codex: {skill_list}.",
+            "longDescription": f"{PACK_NAME} packages focused skills for Codex: {skill_list}.",
             "developerName": "王健",
             "category": "Developer Tools",
             "capabilities": ["Interactive", "Write"],
             "websiteURL": HOMEPAGE,
-            "defaultPrompt": ["Use optimize-docs to check this project's documentation"],
+            "defaultPrompt": ["Use wj-optimize-docs to check this project's documentation"],
             "brandColor": "#111827",
         },
     }
@@ -136,7 +137,7 @@ def antigravity_plugin(version: str, skills: list[dict[str, str]]) -> str:
         "$schema": "https://antigravity.google/schemas/v1/plugin.json",
         "name": PACK_NAME,
         "version": version,
-        "description": f"Skill pack for Antigravity CLI: {skill_list}.",
+        "description": f"{PACK_NAME} skill pack for Antigravity CLI: {skill_list}.",
     }
     return dump_json(payload)
 
@@ -166,12 +167,12 @@ def planned_files(root: Path) -> dict[Path, str | bytes]:
     planned: dict[Path, str | bytes] = {
         root / ".claude-plugin" / "marketplace.json": claude_marketplace(root, version, skills),
         root / ".agents" / "plugins" / "marketplace.json": agents_marketplace(),
-        root / "plugins" / "agent" / ".codex-plugin" / "plugin.json": codex_plugin(version, skills),
-        root / "plugins" / "agent" / "plugin.json": antigravity_plugin(version, skills),
+        root / PLUGIN_DIR / ".codex-plugin" / "plugin.json": codex_plugin(version, skills),
+        root / PLUGIN_DIR / "plugin.json": antigravity_plugin(version, skills),
         root / "package.json": package_json(root, version),
         root / "scripts" / "dispatcher.md": dispatcher_markdown(root, skills),
     }
-    shared = (root / "rules" / "durable-context.md").read_text(encoding="utf-8")
+    shared = (root / "rules" / "wj-durable-context.md").read_text(encoding="utf-8")
     for skill in skills:
         skill_md = (root / "skills" / skill["name"] / "SKILL.md").read_text(encoding="utf-8")
         if "references/durable-context.md" in skill_md:
@@ -182,7 +183,7 @@ def planned_files(root: Path) -> dict[Path, str | bytes]:
 def planned_mirror(root: Path) -> dict[Path, bytes]:
     planned = {}
     for rel, path in iter_codex_source_files(root):
-        planned[root / "plugins" / "agent" / "skills" / rel] = path.read_bytes()
+        planned[root / PLUGIN_DIR / "skills" / rel] = path.read_bytes()
     return planned
 
 
@@ -193,7 +194,7 @@ def write_all(root: Path) -> None:
         data = content.encode("utf-8") if isinstance(content, str) else content
         path.write_bytes(data)
 
-    plugin_skills = root / "plugins" / "agent" / "skills"
+    plugin_skills = root / PLUGIN_DIR / "skills"
     if plugin_skills.exists():
         shutil.rmtree(plugin_skills)
     for path, data in planned_mirror(root).items():
@@ -201,7 +202,7 @@ def write_all(root: Path) -> None:
         path.write_bytes(data)
 
     # Drop ignored noise if a previous copy left it behind.
-    plugin_root = root / "plugins" / "agent"
+    plugin_root = root / PLUGIN_DIR
     if plugin_root.is_dir():
         for path in plugin_root.rglob("*"):
             if path.is_file() and not should_include_codex_mirror_file(path.relative_to(plugin_root)):
@@ -215,11 +216,11 @@ def check_all(root: Path) -> int:
         if not path.is_file() or path.read_bytes() != expected:
             mismatches.append(str(path.relative_to(root)))
     expected_mirror = planned_mirror(root)
-    plugin_skills = root / "plugins" / "agent" / "skills"
+    plugin_skills = root / PLUGIN_DIR / "skills"
     actual = {}
     if plugin_skills.is_dir():
         for path in plugin_skills.rglob("*"):
-            if path.is_file() and should_include_codex_mirror_file(path.relative_to(root / "plugins" / "agent")):
+            if path.is_file() and should_include_codex_mirror_file(path.relative_to(root / PLUGIN_DIR)):
                 actual[path] = path.read_bytes()
     for path, data in expected_mirror.items():
         if actual.get(path) != data:

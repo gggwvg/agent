@@ -1,18 +1,18 @@
-# Release Guide
+# 发布指南
 
-Read this before cutting a release tag, publishing assets, or writing release notes.
+打发布标签、上传产物或写发布说明之前先读这里。
 
-## Commit And Release
+## 提交与发布
 
-- Commit convention: `{type}: {description}` where type is `feat`, `fix`, `refactor`, `docs`, or `chore`.
-- Keep commits atomic. A commit touching more than about 20 files should split, unless every file is codegen output from `make regenerate`.
-- Release tags use lowercase `v{version}`.
-- Run `make test` and `make package` before publishing.
-- Before calling a release done, separate the evidence layers: source diff, CI, generated metadata, package contents, GitHub release assets, npm registry state, and installed-runtime smoke. Missing layers are explicit gaps.
+- 提交约定：`{type}: {description}`，type 取 `feat`、`fix`、`refactor`、`docs` 或 `chore`。
+- 提交保持原子。一次改动超过大约 20 个文件时应拆开，除非全部是 `make regenerate` 的生成结果。
+- 发布标签使用小写 `v{version}`。
+- 发布前运行 `make test` 和 `make package`。
+- 宣布发布完成前，分开核对各层证据：源码 diff、CI、生成元数据、包内容、GitHub Release 产物、npm 仓库状态、安装后的运行冒烟。缺哪一层就明确写成缺口。
 
-## Release title and body
+## 发布标题和正文
 
-- Title: `v{version}`
-- Body: a short changelog. Each item is `**Label**: one sentence` naming the skill or module and the user effect.
+- 标题：`v{version}`
+- 正文：简短变更列表。每条写成 `**标签**：一句话`，点名技能或模块，并说明对用户的影响。
 
-Update path for users: `npx skills update -g -y`
+用户更新方式：`npx skills update -g -y`

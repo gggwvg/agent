@@ -22,6 +22,10 @@ CODEX_MIRROR_IGNORED_NAMES = {".DS_Store"}
 CODEX_MIRROR_IGNORED_SUFFIXES = {".pyc", ".pyo"}
 SKILL_REF_RE = re.compile(r"skills/([a-z][a-z0-9_-]*)/SKILL\.md")
 REQUIRED_FIELDS = ("name", "description", "when_to_use", "dispatch_intent")
+EXPOSED_PREFIX = "wj-"
+PACK_NAME = "wj-agent"
+PLUGIN_DIR = "plugins/wj-agent"
+ZIP_NAME = "wj-agent.zip"
 
 
 def should_include_codex_mirror_file(path: Path) -> bool:

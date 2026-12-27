@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List project documentation files for optimize-docs.
+"""List project documentation files for wj-optimize-docs.
 
 Stdlib only. Runs from any target project. Does not judge staleness or
 verbosity; it only resolves scope and prints a JSON inventory.

@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "skills" / "optimize-docs" / "scripts" / "list_docs.py"
+SCRIPT = ROOT / "skills" / "wj-optimize-docs" / "scripts" / "list_docs.py"
 
 
 def test_named_missing_file(tmp_path: Path):

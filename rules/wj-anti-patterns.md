@@ -1,4 +1,4 @@
-# Anti-Patterns: Cross-Skill Behavior
+# wj-anti-patterns: Cross-Skill Behavior
 
 Always-on guardrails. These apply regardless of which skill is active. Per-skill gotchas stay in each SKILL.md.
 

@@ -5,7 +5,14 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from skill_frontmatter import fail, iter_codex_plugin_files, iter_codex_source_files, skill_names
+from skill_frontmatter import (
+    PACK_NAME,
+    PLUGIN_DIR,
+    fail,
+    iter_codex_plugin_files,
+    iter_codex_source_files,
+    skill_names,
+)
 
 
 def _read_json(path: Path) -> dict:
@@ -23,7 +30,7 @@ def check_version_surfaces(root: Path) -> None:
     for plugin in marketplace.get("plugins", []):
         if plugin.get("version") != version:
             fail(f"VERSION DRIFT: marketplace plugin {plugin.get('name')} {plugin.get('version')} != {version}")
-    plugin = _read_json(root / "plugins" / "agent" / ".codex-plugin" / "plugin.json")
+    plugin = _read_json(root / PLUGIN_DIR / ".codex-plugin" / "plugin.json")
     if plugin.get("version") != version:
         fail("VERSION DRIFT: Codex plugin.json")
     print(f"ok: version surfaces {version}")
@@ -32,22 +39,21 @@ def check_version_surfaces(root: Path) -> None:
 def check_marketplace(root: Path) -> None:
     marketplace = _read_json(root / ".claude-plugin" / "marketplace.json")
     names = {plugin.get("name") for plugin in marketplace.get("plugins", [])}
-    if "agent" not in names:
-        fail("MARKETPLACE MISSING BUNDLE: agent")
+    if PACK_NAME not in names:
+        fail(f"MARKETPLACE MISSING BUNDLE: {PACK_NAME}")
     for skill in skill_names(root):
-        plugin_name = f"agent-{skill}"
-        if plugin_name not in names:
-            fail(f"MARKETPLACE MISSING SKILL PLUGIN: {plugin_name}")
-        print(f"ok: marketplace {plugin_name}")
+        if skill not in names:
+            fail(f"MARKETPLACE MISSING SKILL PLUGIN: {skill}")
+        print(f"ok: marketplace {skill}")
     print("ok: marketplace bundle")
 
 
 def check_codex_plugin_mirror(root: Path) -> None:
-    plugin_root = root / "plugins" / "agent"
+    plugin_root = root / PLUGIN_DIR
     skills_root = plugin_root / "skills"
     source_rels = {rel.as_posix() for rel, _ in iter_codex_source_files(root)}
     if not skills_root.is_dir():
-        fail("MISSING plugins/agent/skills")
+        fail(f"MISSING {PLUGIN_DIR}/skills")
     for rel, path in iter_codex_source_files(root):
         mirror = skills_root / rel
         if not mirror.is_file():
@@ -66,14 +72,17 @@ def check_codex_plugin_mirror(root: Path) -> None:
 
 def check_rules_files_present(root: Path) -> None:
     required = [
-        "rules/anti-patterns.md",
-        "rules/durable-context.md",
-        "rules/agent-routing.md",
-        "rules/clarity.md",
+        "rules/wj-anti-patterns.md",
+        "rules/wj-durable-context.md",
+        "rules/wj-routing.md",
+        "rules/wj-clarity.md",
     ]
     for rel in required:
         if not (root / rel).is_file():
             fail(f"MISSING {rel}")
+        name = Path(rel).stem
+        if not name.startswith("wj-"):
+            fail(f"MISSING wj- PREFIX: {rel}")
     print("ok: rules present")
 
 
